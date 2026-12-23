@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article class="reading" lang="{{ page.lang | default: site.lang }}">
+  <header>
+    <div class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+      <span>{{ page.author | default: site.author | escape }}</span>
+      {% if page.categories.size > 0 %}<span>{{ page.categories | join: ' · ' | escape }}</span>{% endif %}
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.subtitle %}<p>{{ page.subtitle | escape }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+  {% if page.tags.size > 0 %}<p class="tags">{{ page.tags | join: ' · ' | escape }}</p>{% endif %}
+  <a class="back" href="{{ '/archive/' | relative_url }}">{% include arrow.svg %} 全部归档</a>
+</article>

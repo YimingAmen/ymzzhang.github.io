@@ -1,0 +1,21 @@
+---
+layout: default
+title: 文章归档
+permalink: /archive/
+nav: archive
+---
+<section class="reading">
+  <h1>文章归档</h1>
+  {% for post in site.posts %}
+    {% assign year = post.date | date: '%Y' %}
+    {% if year != last_year %}
+      <h2 class="year">{{ year }}</h2>
+      {% assign last_year = year %}
+    {% endif %}
+    <a class="archive-row" href="{{ post.url | relative_url }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
+      <span>{{ post.title | escape }}{% if post.subtitle %}<small>{{ post.subtitle | escape }}</small>{% endif %}</span>
+      {% include arrow.svg %}
+    </a>
+  {% endfor %}
+</section>

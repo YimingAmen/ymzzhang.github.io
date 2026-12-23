@@ -1,18 +1,14 @@
 ---
 layout: page
-title: About
+title: 关于我
+nav: about
 permalink: /about/
 ---
 
-This is the base Jekyll theme. You can find out more info about customizing your Jekyll theme, as well as basic Jekyll usage documentation at [jekyllrb.com](https://jekyllrb.com/)
+你好，我是张熠明，欢迎来我的博客做客喵。
 
-You can find the source code for Minima at GitHub:
-[jekyll][jekyll-organization] /
-[minima](https://github.com/jekyll/minima)
+我在这里整理计算机学习笔记和报告，也写一些对技术和生活的思考。
 
-You can find the source code for Jekyll at GitHub:
-[jekyll][jekyll-organization] /
-[jekyll](https://github.com/jekyll/jekyll)
+你可以从[第一篇文章]({{ site.posts.last.url | relative_url }})开始读，或到[文章归档]({{ '/archive/' | relative_url }})里随意翻翻。
 
-
-[jekyll-organization]: https://github.com/jekyll
+[联系我]({{ '/about/contact/' | relative_url }})
