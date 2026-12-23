@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect x="1" y="1" width="46" height="46" rx="8" fill="#ad4232"/>
-  <g fill="none" stroke="#fffbef" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M9 10h10v10H10l-1 8h10l-1 10h-7M26 9v30l7-3M23 23h16M36 10l-10 9M29 23q4 10 11 14"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>张</title>
+  <path fill="#ae3928" d="M9 3Q22 1 39 2L41 3 45 2 85 1Q97 1 98 12L97 35 98 38 97 40 99 84Q99 97 90 98L66 97 62 98 37 97 35 98 10 99Q2 98 2 89L3 61 1 58 2 51 1 17Q1 4 9 3Z"/>
+  <g fill="#fff6df">
+    <path d="M11 19Q24 19 34 16L38 14Q44 16 46 20L43 24 40 40Q39 44 34 43L33 41 20 43 19 54 32 52 37 49Q42 50 46 55L43 60Q41 77 36 83Q32 88 28 86L18 75Q25 77 29 76Q33 74 35 58L21 60 16 63Q12 62 10 57L12 53 14 41 13 36 20 37 33 35 35 23 18 26Q14 25 11 19Z"/>
+    <path d="M49 13Q55 11 62 16L60 24 58 73 68 68Q65 76 56 85Q52 89 48 79L51 73 52 24Z"/>
+    <path d="M75 13Q82 14 85 21L79 25Q70 34 60 37Q72 23 75 13Z"/>
+    <path d="M43 46Q62 44 76 40L81 37Q90 39 90 44Q90 46 84 46Q70 46 49 52Q45 51 43 46Z"/>
+    <path d="M64 46Q75 65 92 75Q90 78 81 78Q77 78 73 73Q64 59 61 47Z"/>
   </g>
 </svg>

@@ -50,7 +50,8 @@ svg:not([fill]) { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-l
 nav { gap: clamp(24px, 3vw, 42px); font-size: 15px; letter-spacing: .08em; }
 nav a { position: relative; line-height: 44px; }
 nav [aria-current] { color: var(--seal); }
-nav [aria-current]::after {
+nav a:not([aria-current])::after { transform: scaleX(0); }
+nav a::after {
   content: "";
   position: absolute;
   width: 16px;
@@ -87,16 +88,14 @@ nav [aria-current]::after {
   position: relative;
   margin-bottom: 24px;
 }
-.hero img {
+.landscape {
   width: 71%;
-  height: auto;
   position: absolute;
   right: -6%;
   mix-blend-mode: multiply;
   mask-image: linear-gradient(to right, transparent, black 28%, black 96%, transparent);
-  pointer-events: none;
 }
-[data-theme="dark"] .hero img {
+[data-theme="dark"] .landscape {
   mix-blend-mode: screen;
   filter: invert(1) hue-rotate(180deg);
   opacity: .83;
@@ -165,7 +164,7 @@ footer svg { width: 16px; transform: rotate(-45deg); }
 
 @media (max-width: 960px) {
   .intro p { max-width: 17em; }
-  .hero img { width: 66%; }
+  .landscape { width: 66%; }
   .entry { grid-template-columns: 120px 1fr auto; }
 }
 @media (max-width: 720px) {
@@ -177,7 +176,7 @@ footer svg { width: 16px; transform: rotate(-45deg); }
   .theme { padding: 10px 7px; margin-right: -7px; }
   .theme::before { display: none; }
   .hero { flex-direction: column-reverse; align-items: flex-start; padding-top: 50px; margin-bottom: 34px; }
-  .hero img { position: relative; display: block; width: 109%; margin: 0 -4.5%; right: auto; mask-image: none; }
+  .landscape { position: relative; display: block; width: 109%; margin: 0 -4.5%; right: auto; mask-image: none; }
   .intro h1 { font-size: clamp(32px, 9.6vw, 44px); }
   .intro p { margin: 12px 0 14px; font-size: 15px; max-width: none; }
   .social { gap: 20px; }
@@ -205,4 +204,65 @@ footer svg { width: 16px; transform: rotate(-45deg); }
 }
 @media (max-width: 340px) {
   .brand { font-size: 0; gap: 0; }
+}
+
+/* The painting stays still. Only the ink strokes above it move. */
+.brand img { transform: rotate(-3deg); }
+.landscape img { display: block; width: 100%; height: auto; }
+.landscape svg { display: none; color: #232521; }
+@media (prefers-reduced-motion: no-preference) {
+  .landscape svg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .flight { animation: crossing 4.8s linear both; }
+  .wing { animation: beat .72s ease-in-out 6 both; }
+  .near { animation-delay: .065s; }
+  .flight g + g .wing { animation-duration: .64s; animation-delay: .3s; }
+  .wake { animation: ripple 2.05s ease-out 2 both; }
+  .echo { animation-delay: .65s; }
+  .intro h1, .intro p, .intro .social, .section-heading, .entry, .reading {
+    animation: arrive .58s cubic-bezier(.18,.75,.3,1) backwards;
+  }
+  .intro p { animation-delay: .07s; }
+  .intro .social { animation-delay: .13s; }
+  .section-heading { animation-delay: .16s; }
+  .entry { animation-delay: .21s; }
+  .brand img, nav a::after, .entry > svg, .archive-row svg, .section-heading svg, .back svg {
+    transition: transform .32s cubic-bezier(.2,.75,.25,1);
+  }
+  .brand:is(:hover,:focus-visible) img { transform: rotate(2deg) scale(1.06); }
+  nav a:is(:hover,:focus-visible)::after { transform: scaleX(1); }
+  .entry:is(:hover,:focus-visible) > svg { transform: translate(4px,-4px) rotate(-45deg); }
+  :is(.archive-row,.section-heading a):is(:hover,:focus-visible) svg { transform: translateX(4px); }
+  .back:is(:hover,:focus-visible) svg { transform: translateX(-4px) rotate(180deg); }
+  .theme svg { animation: turn .44s ease-out; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; }
+}
+@keyframes crossing {
+  0%   { transform: translate(365px,340px) rotate(-10deg); opacity: 0; }
+  17%  { transform: translate(493px,295px) rotate(-18deg); opacity: .7; }
+  41%  { transform: translate(650px,182px) rotate(-19deg); opacity: .9; }
+  63%  { transform: translate(825px,121px) rotate(2deg); opacity: .78; }
+  83%  { transform: translate(998px,108px) rotate(-5deg); opacity: .52; }
+  100% { transform: translate(1136px,54px) rotate(-14deg); opacity: 0; }
+}
+@keyframes beat {
+  0%, 100% { transform: rotate(-8deg); }
+  45% { transform: scaleY(-.62) rotate(14deg); }
+  76% { transform: scaleY(.94); }
+}
+@keyframes ripple {
+  0%   { transform: scale(.18,.3); opacity: 0; }
+  22%  { opacity: .5; }
+  100% { transform: translateY(13px) scale(1.95,1.55); opacity: 0; }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(9px); } }
+@keyframes turn { from { transform: rotate(-55deg) scale(.78); } }
+@media (prefers-reduced-motion: reduce) {
+  a { transition: none; }
 }

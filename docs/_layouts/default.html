@@ -13,20 +13,20 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ '/assets/landscape.webp' | absolute_url }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}?v=2" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
   <script>
     try {
       if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="{{ '/assets/journal.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/journal.css' | relative_url }}?v=2">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="masthead wrap">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}首页">
-      <img src="{{ '/assets/mark.svg' | relative_url }}" alt="" width="34" height="34">
+      <img src="{{ '/assets/mark.svg' | relative_url }}?v=2" alt="" width="34" height="34">
       Yiming Zhang
     </a>
     <nav aria-label="主导航">
@@ -43,11 +43,18 @@
       const root = document.documentElement;
       button.hidden = false;
       button.setAttribute('aria-pressed', root.dataset.theme === 'dark');
-      button.addEventListener('click', () => {
+      function toggleTheme() {
         const dark = root.dataset.theme !== 'dark';
         root.dataset.theme = dark ? 'dark' : 'light';
         button.setAttribute('aria-pressed', dark);
         try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      }
+      button.addEventListener('click', () => {
+        if (document.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+          document.startViewTransition(toggleTheme);
+        } else {
+          toggleTheme();
+        }
       });
     </script>
   </header>

@@ -1,0 +1,31 @@
+<div class="landscape" aria-hidden="true">
+  <img src="{{ '/assets/landscape.webp' | relative_url }}" width="1942" height="809" alt="" fetchpriority="high">
+  <svg viewBox="0 0 1942 809" fill="currentColor">
+    <g class="flight">
+      <g>
+        <path class="wing" d="M0 0Q-9-18-32-20Q-17-14-10 0Z"/>
+        <path class="wing near" d="M-6 0Q-4-16 17-24Q6-13 1 2Z"/>
+        <path d="M10 0Q3-7-4-4L-23-7-13-1-25 5-6 2Q1 4 5 0Z"/>
+      </g>
+      <g transform="translate(-78 34) scale(.71)">
+        <path class="wing" d="M0 0Q-9-18-32-20Q-17-14-10 0Z"/>
+        <path class="wing near" d="M-6 0Q-4-16 17-24Q6-13 1 2Z"/>
+        <path d="M10 0Q3-7-4-4L-23-7-13-1-25 5-6 2Q1 4 5 0Z"/>
+      </g>
+    </g>
+    <g transform="translate(729 639)">
+      <path class="wake" d="M-96 0Q-82 9 2 8Q80 8 96 0Q87 12 0 12Q-88 12-96 0Z"/>
+      <path class="wake echo" d="M-80 0Q-62 8 0 8T82 0Q76 11 0 11T-80 0Z"/>
+    </g>
+  </svg>
+</div>
+<script>
+  const scene = document.querySelector('.landscape');
+  scene.addEventListener('pointerenter', () => {
+    if (!scene.getAnimations) return;
+    const strokes = scene.getAnimations({ subtree: true });
+    if (strokes.every(stroke => stroke.playState === 'finished')) {
+      strokes.forEach(stroke => stroke.play());
+    }
+  });
+</script>

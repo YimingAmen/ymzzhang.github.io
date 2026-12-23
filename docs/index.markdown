@@ -4,7 +4,7 @@ title: 首页
 nav: home
 ---
 <section class="hero">
-  <img src="{{ '/assets/landscape.webp' | relative_url }}" width="1942" height="809" alt="" fetchpriority="high">
+  {% include lake.html %}
   <div class="intro">
     <h1>{{ site.title }}</h1>
     <p>{{ site.description }}</p>
